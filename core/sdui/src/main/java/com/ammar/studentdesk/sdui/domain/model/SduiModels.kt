@@ -43,6 +43,10 @@ data class ShowDialogAction(
 ) : SduiAction()
 
 @Serializable
+@SerialName("navigate_back_action")
+object NavigateBackAction : SduiAction()
+
+@Serializable
 @SerialName("dialog")
 data class SduiDialog(
     val title: String,
@@ -74,7 +78,9 @@ data class SduiAppBar(
     @SerialName("notification_count")
     val notificationCount: Int = 0,
     @SerialName("show_logout_icon")
-    val showLogoutIcon: Boolean = false
+    val showLogoutIcon: Boolean = false,
+    @SerialName("show_back_icon")
+    val showBackButton : Boolean = false
 )
 
 @Serializable

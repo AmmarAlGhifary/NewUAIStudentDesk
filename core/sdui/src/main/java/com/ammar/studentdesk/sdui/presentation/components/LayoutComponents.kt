@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -96,6 +97,11 @@ private fun SduiTopAppBar(
     TopAppBar(
         expandedHeight = 30.dp,
         title = { Text(text = toolbarComponent.title, style = typography.titleLarge, fontWeight = FontWeight.Bold) },
+        navigationIcon = {
+            if (toolbarComponent.showBackButton) {
+                IconButton(onClick = { onAction(NavigateBackAction) }) { Icon(imageVector = Icons.Default.ArrowBackIosNew, contentDescription = "Back")}
+            }
+        },
         actions = {
             if (toolbarComponent.showProfileIcon) {
                 IconButton(onClick = {}) { Icon(imageVector = Icons.Default.Person, contentDescription = "Profile") }

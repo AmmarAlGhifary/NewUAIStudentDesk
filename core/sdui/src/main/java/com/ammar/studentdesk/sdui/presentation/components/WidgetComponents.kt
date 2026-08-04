@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.toColorInt
 import androidx.core.text.HtmlCompat
+import androidx.core.view.marginStart
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.ammar.studentdesk.sdui.domain.model.*
@@ -406,11 +407,11 @@ fun SduiSpacerComponent(model: SduiSpacer) {
 @Composable
 fun SduiHtmlTextComponent(model: SduiHtmlText, modifier: Modifier = Modifier) {
     AndroidView(
-        modifier = modifier,
+        modifier = Modifier.padding(all = 16.dp),
         factory = { context ->
             TextView(context).apply {
                 textSize = 14f
-                setTextColor(android.graphics.Color.DKGRAY)
+                setTextColor(android.graphics.Color.WHITE)
             }
         },
         update = { textView ->

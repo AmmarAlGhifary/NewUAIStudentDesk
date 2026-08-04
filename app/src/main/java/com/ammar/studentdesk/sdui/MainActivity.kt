@@ -188,6 +188,9 @@ class MainActivity : ComponentActivity() {
                                     val encoded = java.net.URLEncoder.encode(destination, "UTF-8")
                                     navController.navigate("sdui/$encoded")
                                 },
+                                onNavigateBack = {
+                                  navController.popBackStack()
+                                },
                                 onLogout = handleLogout
                             )
                         }
