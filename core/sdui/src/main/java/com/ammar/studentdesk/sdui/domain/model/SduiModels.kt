@@ -34,6 +34,7 @@ object LogoutAction : SduiAction()
 data class SubmitFormAction(
     @SerialName("form_id")
     val formId: String,
+    val data: Map<String, String>? = null
 ) : SduiAction()
 
 @Serializable

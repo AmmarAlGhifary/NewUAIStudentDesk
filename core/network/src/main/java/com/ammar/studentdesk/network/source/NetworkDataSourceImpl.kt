@@ -22,4 +22,17 @@ class NetworkDataSourceImpl @Inject constructor(
             emit(Result.failure(e))
         }
     }
+
+    override fun submitForm(formId: String, data: Map<String, String>): Flow<Result<String>> = flow {
+        try {
+            val response = apiService.submitForm("api/forms/$formId", data)
+            if (response.isSuccessful && response.body() != null) {
+                emit(Result.success(response.body()!!.string()))
+            } else {
+                emit(Result.failure(Exception("Network error: ${response.code()} ${response.message()}")))
+            }
+        } catch (e: Exception) {
+            emit(Result.failure(e))
+        }
+    }
 }

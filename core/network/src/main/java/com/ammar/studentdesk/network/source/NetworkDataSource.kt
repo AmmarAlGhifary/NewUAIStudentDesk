@@ -7,4 +7,6 @@ interface NetworkDataSource {
         screenId: String,
         queryParams: Map<String, String> = emptyMap()
     ): Flow<Result<String>>
+
+    fun submitForm(formId: String, data: Map<String, String>): Flow<Result<String>>
 }

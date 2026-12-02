@@ -25,4 +25,10 @@ interface ApiService {
         @Body request: LoginRequest
     ): Response<LoginResponse>
 
+    // SUBMIT POST
+    @POST
+    suspend fun submitForm(
+        @Url url: String,
+        @Body body: Map<String, String>
+    ): Response<ResponseBody>
 }

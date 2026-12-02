@@ -23,11 +23,13 @@ import com.ammar.studentdesk.sdui.domain.model.SduiEmptyStateCard
 import com.ammar.studentdesk.sdui.domain.model.SubmitFormAction
 import com.ammar.studentdesk.sdui.presentation.components.SduiEmptyStateCardComponent
 import com.ammar.studentdesk.sdui.presentation.registry.UiComponentRenderer
+import java.net.URLEncoder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScreenHost(
     screenId: String,
+    params: Map<String, String> = emptyMap(),
     modifier: Modifier = Modifier,
     viewModel: ScreenHostViewModel = hiltViewModel(),
     onNavigate : (String) -> Unit,
@@ -67,14 +69,27 @@ fun ScreenHost(
                 onAction = { action ->
                     Log.d("SDUI_ACTION", "Action triggered: $action")
                     when (action) {
-                        is NavigationAction -> onNavigate(action.destination)
+                        is NavigationAction -> {
+                            val query = action.params?.entries?.joinToString("&") { (k, v) ->
+                                "${URLEncoder.encode(k, "UTF-8")}=${URLEncoder.encode(v, "UTF-8")}"
+                            }
+                            onNavigate(
+                                if (query.isNullOrBlank())
+                                    action.destination
+                                else "${action.destination}?$query"
+                            )
+                            onNavigate(action.destination)
+                        }
                         is NavigateBackAction -> onNavigateBack()
                         is LogoutAction ->
                             onLogout()
                         is SubmitFormAction -> {
+                            viewModel.submitForm(action)
                             Log.d("SDUI_ACTION", "SubmitFormAction triggered for formId: ${action.formId}")
                         }
-                        else -> {}
+                        else -> {
+                            LaunchedEffect(screenId) { viewModel.fetchScreen(screenId, params)}
+                        }
                     }
                 }
             )

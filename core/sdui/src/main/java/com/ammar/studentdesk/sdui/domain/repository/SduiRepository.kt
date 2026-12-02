@@ -9,4 +9,6 @@ interface SduiRepository {
         screenId: String,
         params: Map<String, String> = emptyMap()
     ): Flow<Result<SduiScreen>>
+
+    fun submitForm(formId: String, data: Map<String, String>) : Flow<Result<String>>
 }

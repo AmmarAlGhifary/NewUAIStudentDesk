@@ -32,4 +32,11 @@ class SduiRepositoryImpl @Inject constructor(
             )
         }
     }
+
+    override fun submitForm(
+        formId: String,
+        data: Map<String, String>
+    ): Flow<Result<String>> {
+        return networkDataSource.submitForm(formId, data)
+    }
 }

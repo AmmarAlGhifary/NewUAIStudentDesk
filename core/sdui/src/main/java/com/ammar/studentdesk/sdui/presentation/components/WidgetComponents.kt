@@ -134,7 +134,9 @@ fun SduiWarningBannerComponent(model: SduiWarningBanner, modifier: Modifier = Mo
 @Composable
 fun SduiEmptyStateCardComponent(model: SduiEmptyStateCard, modifier: Modifier = Modifier) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        Text(text = model.message, style = typography.bodyMedium, color = colorScheme.onSurfaceVariant)
+        SelectionContainer {
+            Text(text = model.message, style = typography.bodyMedium, color = colorScheme.onSurfaceVariant)
+        }
     }
 }
 

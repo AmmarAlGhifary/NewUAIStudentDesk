@@ -21,7 +21,8 @@ import androidx.compose.ui.unit.dp
 import com.ammar.studentdesk.sdui.domain.model.*
 import com.ammar.studentdesk.sdui.presentation.registry.UiComponentRenderer
 
-val LocalFormState = compositionLocalOf<MutableMap<String, String>> { error("No form state provided") }
+val LocalFormState =
+    compositionLocalOf<MutableMap<String, String>> { error("No form state provided") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,24 +97,46 @@ private fun SduiTopAppBar(
 ) {
     TopAppBar(
         expandedHeight = 30.dp,
-        title = { Text(text = toolbarComponent.title, style = typography.titleLarge, fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                text = toolbarComponent.title,
+                style = typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+        },
         navigationIcon = {
             if (toolbarComponent.showBackButton) {
-                IconButton(onClick = { onAction(NavigateBackAction) }) { Icon(imageVector = Icons.Default.ArrowBackIosNew, contentDescription = "Back")}
+                IconButton(onClick = { onAction(NavigateBackAction) }) {
+                    Icon(
+                        imageVector = Icons.Default.ArrowBackIosNew,
+                        contentDescription = "Back"
+                    )
+                }
             }
         },
         actions = {
             if (toolbarComponent.showProfileIcon) {
-                IconButton(onClick = {}) { Icon(imageVector = Icons.Default.Person, contentDescription = "Profile") }
+                IconButton(onClick = {}) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Profile"
+                    )
+                }
             }
             if (toolbarComponent.showNotificationIcon) {
                 IconButton(onClick = { onAction(NavigationAction("pengumuman")) }) {
                     if (toolbarComponent.notificationCount > 0) {
                         BadgedBox(badge = { Badge { Text(toolbarComponent.notificationCount.toString()) } }) {
-                            Icon(imageVector = Icons.Default.Notifications, contentDescription = "Notifications")
+                            Icon(
+                                imageVector = Icons.Default.Notifications,
+                                contentDescription = "Notifications"
+                            )
                         }
                     } else {
-                        Icon(imageVector = Icons.Default.Notifications, contentDescription = "Notifications")
+                        Icon(
+                            imageVector = Icons.Default.Notifications,
+                            contentDescription = "Notifications"
+                        )
                     }
                 }
             }
@@ -130,7 +153,12 @@ private fun SduiTopAppBar(
                             )
                         )
                     )
-                }) { Icon(imageVector = Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Logout") }
+                }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                        contentDescription = "Logout"
+                    )
+                }
             }
         }
     )
@@ -188,11 +216,17 @@ fun SduiFormContainerComponent(
     onAction: (SduiAction) -> Unit
 ) {
     val formState = remember { mutableStateMapOf<String, String>() }
-    
+
     CompositionLocalProvider(LocalFormState provides formState) {
         Column(modifier = modifier) {
             model.children.forEach { child ->
-                UiComponentRenderer(component = child, onAction = onAction)
+                UiComponentRenderer(component = child, onAction = { action ->
+                    if (action is SubmitFormAction) {
+                        onAction(action.copy(data = formState.toMap()))
+                    } else {
+                        onAction(action)
+                    }
+                })
             }
         }
     }
